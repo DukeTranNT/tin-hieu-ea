@@ -1,5 +1,5 @@
 """Kiem tra signal.txt truoc khi ghi len kho.
-Dung: python3 check_signal.py signal.txt BTC=170 XAU=6
+Dung: python3 check_signal.py signal.txt BTC=170 XAU=6 OIL=0.25
 So sau ma la doan nen bat khoi vung truoc khi EA vao lenh (nua ATR24 H1)."""
 import sys
 from datetime import datetime, timezone
@@ -18,7 +18,7 @@ def check(text, bounce):
     seen = set()
     for r in rows[1:-1]:
         f = r.split(";")
-        assert f[0] in ("BTC", "XAU"), f"sai ma: {r}"
+        assert f[0] in ("BTC", "XAU", "OIL"), f"sai ma: {r}"
         if f[1:] == ["NONE"]:
             continue
         assert len(f) == 8 and f[1] in ("A", "B") and f[2] in ("BUY", "SELL"), f"sai dinh dang: {r}"
